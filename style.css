@@ -30,8 +30,8 @@ nav {
     padding: 4px 16px;
     background: #fdfdfd;
     box-shadow:
-        0 4px 20px rgba(0, 0, 0, 0.05),
-        0 1px 3px rgba(0, 0, 0, 0.03);
+        0 4px 20px rgba(0, 0, 0, 0.1),
+        0 1px 3px rgba(0, 0, 0, 0.05);
     border-radius: 16px;
     margin: 0 auto;
 }
@@ -141,15 +141,49 @@ main {
     /* width: 740px; */
 }
 
-.hero-text-container button {
-    width: 200px;
-    height: 40px;
-    background: #ff9d1c;
+.hero-text-container a {
+    text-decoration: none;
+}
+
+.hero-text-container a button {
+    --hover: 0;
+    width: 250px;
+    margin: 8px 0;
+    display: grid;
+    grid-template-columns: calc(6px + var(--hover) * 24px) 1fr;
+    gap: 8px;
+    align-items: center;
     border: none;
-    border-radius: 40px;
+    padding: 12px;
+    border-radius: 32px;
+    background: color-mix(in hsl, #ff646c calc(var(--hover) * 100%), #fdfdfd);
+    color: #060606;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.375;
+    transition: 0.3s ease-out;
+    cursor: pointer;
+}
+
+.hero-text-container a button::before {
+    content: '→';
+    width: 100%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #060606;
+    color: #fdfdfd;
     font-size: 16px;
-    color: #373737;
-    margin: 16px 0;
+    line-height: 1;
+    text-indent: calc((var(--hover) - 1) * 16px);
+    overflow: hidden;
+    transition: text-indent 0.3s ease-out;
+}
+
+.hero-text-container a button:hover {
+    --hover: 1;
+    color: #fdfdfd;
 }
 
 .social {
@@ -159,7 +193,7 @@ main {
 }
 
 .social a {
-    --accent: black;
+    --accent: ;
     position: relative;
     width: 48px;
     height: 48px;
